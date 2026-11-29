@@ -1,0 +1,38 @@
+{
+  "name": "changeproof-forge",
+  "version": "1.0.0",
+  "description": "ChangeProof \u2014 Evidence Contradiction & Canonical SHA-256 Audit Dossier Prototype for Atlassian Forge, Rovo, Teamwork Graph & MCP (Codegeist 2026)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server/workbench-server.js",
+    "mcp": "node mcp/stdio-server.js",
+    "test": "node --test tests/*.test.js",
+    "verify": "node --test tests/*.test.js && node scripts/smoke-verify.js",
+    "build:forge-ui": "esbuild forge-ui/app.js --bundle --format=esm --outfile=static/forge-ui/app.js"
+  },
+  "keywords": [
+    "atlassian-forge",
+    "codegeist-2026",
+    "jira-service-management",
+    "confluence",
+    "rovo",
+    "mcp",
+    "teamwork-graph",
+    "change-management",
+    "soc2",
+    "dora"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/bridge": "^7.4.0",
+    "@forge/resolver": "^2.0.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
