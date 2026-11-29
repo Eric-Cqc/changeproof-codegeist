@@ -422,10 +422,12 @@ function bindEvents() {
     try {
       const audit = await apiJson('/api/audit-log');
       const badge = document.getElementById('audit-chain-badge');
+      const chainValid = Boolean(audit.chainIntegrity?.valid);
+      const count = Array.isArray(audit.entries) ? audit.entries.length : 0;
       if (badge) {
-        badge.className = audit.integrity?.valid ? 'badge badge-ok' : 'badge badge-fail';
-        badge.textContent = audit.integrity?.valid
-          ? `CHAIN VERIFIED (${audit.count} entries)`
+        badge.className = chainValid ? 'badge badge-ok' : 'badge badge-fail';
+        badge.textContent = chainValid
+          ? `CHAIN VERIFIED (${count} entries)`
           : 'CHAIN TAMPER DETECTED';
       }
       const auditPre = document.getElementById('audit-log-output');
@@ -437,8 +439,9 @@ function bindEvents() {
     try {
       const diff = await apiJson('/api/differentiation');
       const box = document.getElementById('differentiation-box');
-      if (box && Array.isArray(diff.matrix)) {
-        box.innerHTML = diff.matrix
+      const rows = diff.comparison || diff.matrix || [];
+      if (box && Array.isArray(rows) && rows.length) {
+        box.innerHTML = rows
           .map(
             (row) => `
             <div class="check-card" style="padding:10px 12px;">
