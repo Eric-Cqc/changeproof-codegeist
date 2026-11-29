@@ -59,3 +59,7 @@ npm run mcp
 - **Devpost Submission Write-Up (English):** [submission/DEVPOST_SUBMISSION_EN.md](submission/DEVPOST_SUBMISSION_EN.md)
 - **Judge Demo Video Script (<5 min) & Testing Guide:** [submission/JUDGE_DEMO_SCRIPT.md](submission/JUDGE_DEMO_SCRIPT.md)
 - **Forge Technical Integration & Unfinished Items Checklist:** [submission/TECHNICAL_INTEGRATION_AND_UNFINISHED.md](submission/TECHNICAL_INTEGRATION_AND_UNFINISHED.md)
+
+## System Architecture
+
+![System Architecture](docs/architecture-diagram.png)
