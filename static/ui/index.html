@@ -141,6 +141,9 @@
           <button class="tab" data-tab="dossier" role="tab" aria-selected="false">
             4. Checksummed Dossier &amp; Local MCP
           </button>
+          <button class="tab" data-tab="triggers" role="tab" aria-selected="false">
+            5. Forge Triggers, Audit Chain &amp; JSM Diff
+          </button>
         </nav>
 
         <!-- Tab 1: Readiness Gate & Evidence -->
@@ -256,6 +259,47 @@
                 <button class="btn btn-secondary" data-mcp-tool="export_audit_dossier">export_audit_dossier</button>
               </div>
               <pre id="mcp-output" class="code-preview">Click any MCP RPC button above to inspect local JSON-RPC 2.0 responses.</pre>
+            </section>
+          </div>
+        </section>
+
+        <!-- Tab 5: Forge Event Triggers, SHA-256 Hash-Chained Audit Log & Differentiation -->
+        <section id="tab-triggers" class="tab-panel">
+          <div class="two-col">
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Forge Product Event Triggers &amp; Hash-Chained Audit</h3>
+                <span id="audit-chain-badge" class="badge badge-ok">CHAIN VERIFIED</span>
+              </div>
+              <p class="help-text">
+                Simulates the exact Forge manifest product triggers (<code>avi:jira:updated:issue</code> &amp;
+                <code>avi:confluence:updated:page</code>), re-evaluating the change gate automatically and appending a
+                SHA-256 chained audit record.
+              </p>
+              <div class="btn-row">
+                <button class="btn btn-primary" data-trigger-event="avi:jira:updated:issue">
+                  ⚡ Fire Jira Issue Updated Trigger
+                </button>
+                <button class="btn btn-secondary" data-trigger-event="avi:confluence:updated:page">
+                  ⚡ Fire Confluence ADR Updated Trigger
+                </button>
+                <button class="btn btn-ghost" id="btn-refresh-audit">↻ Refresh Chain</button>
+              </div>
+              <pre id="trigger-output" class="code-preview">Click a Forge event trigger button to run live automated re-evaluation &amp; append to the SHA-256 audit chain.</pre>
+              <h4 style="margin:12px 0 6px;font-size:13px;">Immutable SHA-256 Hash-Chained Audit Log</h4>
+              <pre id="audit-log-output" class="code-preview">Loading audit chain…</pre>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Native JSM &amp; Marketplace Differentiation Matrix</h3>
+                <span class="badge badge-track">CODEGEIST 2026</span>
+              </div>
+              <p class="help-text">
+                Why ChangeProof goes beyond native Jira Service Management approvals, Bitbucket Deployment Gates, and
+                static GRC checklists.
+              </p>
+              <div id="differentiation-box" class="checks-list">Loading differentiation comparison…</div>
             </section>
           </div>
         </section>

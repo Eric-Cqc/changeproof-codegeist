@@ -416,6 +416,62 @@ function bindEvents() {
       out.textContent = JSON.stringify(resp, null, 2);
     });
   });
+
+  // Forge Triggers, Hash-Chained Audit Log & JSM Differentiation
+  async function loadAuditAndDiff() {
+    try {
+      const audit = await apiJson('/api/audit-log');
+      const badge = document.getElementById('audit-chain-badge');
+      if (badge) {
+        badge.className = audit.integrity?.valid ? 'badge badge-ok' : 'badge badge-fail';
+        badge.textContent = audit.integrity?.valid
+          ? `CHAIN VERIFIED (${audit.count} entries)`
+          : 'CHAIN TAMPER DETECTED';
+      }
+      const auditPre = document.getElementById('audit-log-output');
+      if (auditPre) auditPre.textContent = JSON.stringify(audit, null, 2);
+    } catch (err) {
+      const auditPre = document.getElementById('audit-log-output');
+      if (auditPre) auditPre.textContent = `Audit load error: ${err.message}`;
+    }
+    try {
+      const diff = await apiJson('/api/differentiation');
+      const box = document.getElementById('differentiation-box');
+      if (box && Array.isArray(diff.matrix)) {
+        box.innerHTML = diff.matrix
+          .map(
+            (row) => `
+            <div class="check-card" style="padding:10px 12px;">
+              <div style="font-weight:700;font-size:13px;margin-bottom:4px;">${row.capability}</div>
+              <div style="font-size:12px;color:#475569;"><strong>Native JSM / Bitbucket:</strong> ${row.nativeJsm || row.nativeAtlassian || 'Limited'}</div>
+              <div style="font-size:12px;color:#475569;"><strong>Marketplace GRC:</strong> ${row.marketplaceGrc || row.marketplaceApps || 'Manual'}</div>
+              <div style="font-size:12px;color:#047857;margin-top:2px;"><strong>ChangeProof:</strong> ${row.changeProof}</div>
+            </div>`
+          )
+          .join('');
+      }
+    } catch {
+      // ignore if offline
+    }
+  }
+
+  document.querySelectorAll('[data-trigger-event]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const eventType = btn.dataset.triggerEvent;
+      const out = document.getElementById('trigger-output');
+      out.textContent = `Firing ${eventType} for ${activeChangeKey}…`;
+      const resp = await apiJson('/api/triggers/simulate', {
+        method: 'POST',
+        body: JSON.stringify({ eventType, changeKey: activeChangeKey, actor: 'forge-event-dispatcher' })
+      });
+      out.textContent = JSON.stringify(resp, null, 2);
+      await loadAuditAndDiff();
+    });
+  });
+
+  const refreshBtn = document.getElementById('btn-refresh-audit');
+  if (refreshBtn) refreshBtn.addEventListener('click', loadAuditAndDiff);
+  loadAuditAndDiff();
 }
 
 bindEvents();
