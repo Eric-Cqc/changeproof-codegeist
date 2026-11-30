@@ -4,6 +4,19 @@
  * Forge product event triggers, SHA-256 hash-chained audit trail, dossier verifier,
  * and MCP JSON-RPC 2.0 protocol directly inside the browser.
  */
+if (typeof globalThis.Buffer === 'undefined') {
+  globalThis.Buffer = {
+    byteLength(val) {
+      if (typeof val === 'string') return new TextEncoder().encode(val).length;
+      return val?.byteLength ?? val?.length ?? 0;
+    },
+    from(val) {
+      if (typeof val === 'string') return new TextEncoder().encode(val);
+      return new Uint8Array(val || 0);
+    }
+  };
+}
+
 import { createSandboxStore } from '../src/adapters/simulated-sandbox.js';
 import {
   verifyChangeReadinessAction,
