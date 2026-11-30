@@ -1,19 +1,15 @@
 # Atlassian Forge Manifest for ChangeProof (Codegeist 2026)
-# STATUS: Locally validated against official Forge manifest documentation (2026-11-28),
-#         NOT YET validated with live `forge lint` / `forge deploy` because `@forge/cli`
-#         is not installed and no Atlassian Cloud account is logged in here.
-# REQUIRED BEFORE DEPLOY:
-#   1. Run `forge register` to replace the placeholder UUID below with a real App ARI.
-#   2. Run `forge lint` against your installed `@forge/cli` version (preview modules
-#      `rovo:mcp`, `rovo:skill`, and Teamwork Graph scopes may evolve between CLI releases).
+# STATUS: Registered, linted (`forge lint`: 0 issues), and deployed to Atlassian Forge
+#         Cloud Production (v2.0.0, Runs on Atlassian eligible) on 2026-11-30.
 
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000
+  id: ari:cloud:ecosystem::app/688deb22-13a7-47c2-9b81-20a4ec090974
   runtime:
     name: nodejs22.x
   rovo:
     tag: chgproof
-    description: "Cross-product change evidence contradiction & rollback consistency checks for Jira & Confluence."
+    description: Cross-product change evidence contradiction & rollback consistency
+      checks for Jira & Confluence.
     keywords:
       - change
       - cab
@@ -50,7 +46,9 @@ modules:
   rovo:agent:
     - key: changeproof-reviewer-agent
       name: ChangeProof Evidence Reviewer
-      description: "Read-only advisory teammate that explains deterministic ChangeProof evidence findings with exact Jira, Confluence, and PR anchors. Uses GET-only actions and cannot approve or waive gates."
+      description: "Read-only advisory teammate that explains deterministic
+        ChangeProof evidence findings with exact Jira, Confluence, and PR
+        anchors. Uses GET-only actions and cannot approve or waive gates."
       prompt: |
         You are ChangeProof Evidence Reviewer, a read-only change-readiness advisor inside Jira Service Management, Jira, and Confluence.
         OPERATING BOUNDARIES:
@@ -61,7 +59,8 @@ modules:
       conversationStarters:
         - "Why is this Change Request blocked from CAB approval?"
         - "Check if this PR contradicts any approved Confluence ADRs."
-        - "Is the linked Confluence rollback runbook fresh and compatible with this change?"
+        - "Is the linked Confluence rollback runbook fresh and compatible with
+          this change?"
         - "Export the canonical SHA-256 audit dossier summary for this release."
       actions:
         - verify-change-readiness
@@ -97,7 +96,10 @@ modules:
       name: Verify Change Readiness
       function: rovo-action-verify
       actionVerb: GET
-      description: Runs deterministic cross-product evidence consistency checks (ADR contradictions, rollback compatibility, PR-to-Jira commit/approval alignment, transitive incident collisions, heuristic directive scan, and SoD) and returns an evidence-anchored verdict.
+      description: Runs deterministic cross-product evidence consistency checks (ADR
+        contradictions, rollback compatibility, PR-to-Jira commit/approval
+        alignment, transitive incident collisions, heuristic directive scan, and
+        SoD) and returns an evidence-anchored verdict.
       inputs:
         changeKey:
           title: Change Request Key
@@ -109,7 +111,8 @@ modules:
       name: Detect ADR Contradictions
       function: rovo-action-adr
       actionVerb: GET
-      description: Compares linked PR file paths, approvals, and migration/config diffs against machine-checkable invariants in approved Confluence ADRs.
+      description: Compares linked PR file paths, approvals, and migration/config
+        diffs against machine-checkable invariants in approved Confluence ADRs.
       inputs:
         changeKey:
           title: Change Request Key
@@ -121,7 +124,9 @@ modules:
       name: Inspect Rollback Runbook
       function: rovo-action-rollback
       actionVerb: GET
-      description: Checks linked Confluence rollback runbook freshness SLA, service coverage, schema/dependency compatibility, executable command presence, and placeholder text.
+      description: Checks linked Confluence rollback runbook freshness SLA, service
+        coverage, schema/dependency compatibility, executable command presence,
+        and placeholder text.
       inputs:
         changeKey:
           title: Change Request Key
@@ -133,7 +138,9 @@ modules:
       name: Check Blast-Radius Collisions
       function: rovo-action-collisions
       actionVerb: GET
-      description: Traverses transitive service dependencies to find conflicting concurrent Change Requests and active P1/P2 Incidents on overlapping blast-radius services.
+      description: Traverses transitive service dependencies to find conflicting
+        concurrent Change Requests and active P1/P2 Incidents on overlapping
+        blast-radius services.
       inputs:
         changeKey:
           title: Change Request Key
@@ -145,7 +152,9 @@ modules:
       name: Export SHA-256 Audit Dossier
       function: rovo-action-dossier
       actionVerb: GET
-      description: Produces a canonical JSON or Markdown audit dossier with an unkeyed SHA-256 integrity checksum binding inspected artifact snapshots, check verdicts, and recorded waivers.
+      description: Produces a canonical JSON or Markdown audit dossier with an unkeyed
+        SHA-256 integrity checksum binding inspected artifact snapshots, check
+        verdicts, and recorded waivers.
       inputs:
         changeKey:
           title: Change Request Key
