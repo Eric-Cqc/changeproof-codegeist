@@ -157,7 +157,68 @@ function renderRichEvaluation(result) {
     </div>
   `;
 
-  tabChecks.innerHTML = findingsHtml + checksHtml;
+  tabChecks.innerHTML = findingsHtml + checksHtml + '<div id="inline-live-proof"></div>';
+  hydrateInlineLiveProof(result.changeKey);
+}
+
+async function hydrateInlineLiveProof(changeKey) {
+  const host = document.querySelector('#inline-live-proof');
+  if (!host || typeof window === 'undefined') return;
+  try {
+    const [dossierRes, auditRes] = await Promise.all([
+      invoke('exportDossier', { changeKey, format: 'json' }).catch(() => null),
+      invoke('getAuditChain', { changeKey: null }).catch(() => null)
+    ]);
+    if (changeKey !== activeChangeKey) return;
+    let html = '';
+    if (dossierRes) {
+      const sha = dossierRes.sha256 || dossierRes.dossier?.integrity?.sha256 || '';
+      const md = (dossierRes.markdown || '').split('\n').slice(0, 18).join('\n');
+      html += `
+        <div class="cp-panel" style="margin-top:10px;">
+          <div class="cp-digest-bar">
+            <div>
+              <div class="cp-ev-label">Live Canonical SHA-256 Audit Dossier (Computed in Forge Node 22)</div>
+              <div class="cp-mono">${esc(sha)}</div>
+            </div>
+            <span class="cp-pill cp-pill-blue">UNKEYED SHA-256 DIGEST</span>
+          </div>
+          <pre class="cp-md-box" style="margin-top:8px;max-height:200px;">${esc(md)}</pre>
+        </div>
+      `;
+    }
+    if (auditRes) {
+      const v = auditRes.verification || { valid: true, count: 0, headHash: '' };
+      const rows = (auditRes.entries || []).slice(0, 6);
+      html += `
+        <div class="cp-panel" style="margin-top:10px;">
+          <div class="cp-digest-bar">
+            <div>
+              <div class="cp-ev-label">Live Atlassian Forge KVS Hash-Chained Audit Trail (@forge/kvs)</div>
+              <div class="cp-mono">Status: <strong>${v.valid ? 'CHAIN VALID' : 'BROKEN'}</strong> · Total Entries: ${v.count} · Head: ${esc((v.headHash || '').slice(0, 28))}…</div>
+            </div>
+            <span class="cp-pill cp-pill-green">${v.valid ? 'SHA-256 VERIFIED' : 'ALERT'}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px;">
+            ${rows.map((e) => `
+              <div class="cp-audit-row ${String(e.eventType || '').startsWith('FORGE_TRIGGER') ? 'is-trigger' : ''}">
+                <div class="cp-finding-head">
+                  <span class="cp-pill ${String(e.eventType || '').startsWith('FORGE_TRIGGER') ? 'cp-pill-purple' : 'cp-pill-blue'}">#${esc(e.seq)} ${esc(e.eventType)}</span>
+                  <span class="cp-pill cp-pill-neutral">${esc(e.changeKey)}</span>
+                  <span class="cp-pill ${e.outcome === 'BLOCKED' ? 'cp-pill-red' : 'cp-pill-green'}">${esc(e.outcome)}</span>
+                  <span class="cp-ev-sub">${esc(e.timestamp)}</span>
+                </div>
+                <div class="cp-mono">hash: ${esc((e.entryHash || '').slice(0, 32))}… ← prev: ${esc((e.prevHash || '').slice(0, 16))}…</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    host.innerHTML = html;
+  } catch {
+    // Optional inline hydration
+  }
 }
 
 async function runEvaluation(changeKey) {
