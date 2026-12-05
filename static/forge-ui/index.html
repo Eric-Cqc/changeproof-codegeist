@@ -1,1 +1,61 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ChangeProof</title><link rel="stylesheet" href="style.css"></head><body><main><h1>ChangeProof</h1><p>Read-only evidence review. Live source coverage is incomplete, so no change can be marked ready.</p><form id="issue-form"><label for="issue-key">Jira change key</label><div><input id="issue-key" placeholder="CHG-123" required maxlength="45"><button>Review evidence</button></div></form><p id="state" role="status">Enter a change key to begin.</p><pre id="output" aria-label="Review details"></pre></main><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChangeProof — Live Forge Governance Gate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cp-shell">
+    <header class="cp-header">
+      <div class="cp-brand">
+        <span class="cp-logo" aria-hidden="true">CP</span>
+        <div>
+          <h1>ChangeProof</h1>
+          <p class="cp-subtitle">Evidence-Bound Change Readiness &amp; SHA-256 Audit Engine</p>
+        </div>
+      </div>
+      <div class="cp-badges">
+        <span class="cp-pill cp-pill-blue">LIVE FORGE CLOUD</span>
+        <span class="cp-pill cp-pill-green">Runs on Atlassian</span>
+        <span id="context-badge" class="cp-pill cp-pill-neutral">Atlassian Context</span>
+      </div>
+    </header>
+
+    <section id="confluence-card" class="cp-panel cp-hidden" aria-label="Live Confluence Governance Artifact"></section>
+    <section id="project-queue" class="cp-panel cp-hidden" aria-label="Live Jira Project Issues"></section>
+
+    <section class="cp-panel cp-search-bar">
+      <form id="issue-form" class="cp-form">
+        <label for="issue-key">Jira Change Key</label>
+        <div class="cp-input-row">
+          <input id="issue-key" placeholder="e.g. CHG-1" required maxlength="45" autocomplete="off">
+          <button type="submit" id="review-btn" class="cp-btn-primary">Review Live Evidence</button>
+          <button type="button" id="dossier-btn" class="cp-btn-secondary">Export SHA-256 Dossier</button>
+        </div>
+      </form>
+      <p id="state" class="cp-status" role="status">Detecting live Atlassian context…</p>
+    </section>
+
+    <section id="verdict-hero" class="cp-hidden"></section>
+    <section id="evidence-strip" class="cp-hidden"></section>
+
+    <nav id="cp-tabs" class="cp-tabs cp-hidden" role="tablist">
+      <button type="button" class="cp-tab is-active" data-tab="checks">Readiness Gates</button>
+      <button type="button" class="cp-tab" data-tab="dossier">SHA-256 Audit Dossier</button>
+      <button type="button" class="cp-tab" data-tab="audit">Forge Audit Chain &amp; Triggers</button>
+    </nav>
+
+    <section id="tab-checks" class="cp-tab-pane"></section>
+    <section id="tab-dossier" class="cp-tab-pane cp-hidden"></section>
+    <section id="tab-audit" class="cp-tab-pane cp-hidden"></section>
+
+    <details class="cp-raw-box">
+      <summary>Inspect Raw Live Evaluation JSON</summary>
+      <pre id="output" aria-label="Review details"></pre>
+    </details>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "name": "changeproof-forge",
   "version": "1.0.0",
-  "description": "ChangeProof \u2014 Evidence Contradiction & Canonical SHA-256 Audit Dossier Prototype for Atlassian Forge, Rovo, Teamwork Graph & MCP (Codegeist 2026)",
+  "description": "ChangeProof — Evidence Contradiction & Canonical SHA-256 Audit Dossier Prototype for Atlassian Forge, Rovo, Teamwork Graph & MCP (Codegeist 2026)",
   "type": "module",
   "private": true,
   "engines": {
@@ -30,6 +30,7 @@
   "dependencies": {
     "@forge/api": "^8.5.1",
     "@forge/bridge": "^7.4.0",
+    "@forge/kvs": "^2.1.3",
     "@forge/resolver": "^2.0.2"
   },
   "devDependencies": {
